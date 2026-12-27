@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>GitHub周榜 — 2026年第52周</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;padding:20px}
+.container{max-width:680px;margin:0 auto}.theme{font-size:22px;color:#fff;margin-bottom:5px}
+.date{color:#666;font-size:14px;margin-bottom:20px}
+.banner{background:#12122a;border:1px solid #2a2a4a;border-radius:10px;padding:12px 14px;font-size:13px;color:#9ab;margin-bottom:22px;line-height:1.7}
+.domain{margin-bottom:25px}.domain-title{font-size:16px;color:#fff;margin-bottom:12px;padding-left:10px;border-left:3px solid #6c5ce7}
+.project{background:#161b22;border-radius:12px;padding:16px 18px;margin-bottom:8px}
+.project-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.project-name a{font-size:16px;color:#fff;font-weight:500;text-decoration:none}
+.project-stars{font-size:14px;color:#f39c12;font-weight:600;white-space:nowrap}
+.project-usage{font-size:13px;line-height:1.8;color:#ccc;margin-top:10px}
+.project-meta{font-size:12px;color:#888;margin-top:4px}
+.insight{background:#1a1a2e;border-radius:12px;padding:16px 18px;margin-top:20px;font-size:14px;line-height:1.8;color:#ccc}
+.footer{text-align:center;color:#555;font-size:12px;margin-top:40px;padding-bottom:20px}
+
+/* hermes-nav */
+.hermes-nav{
+  position:sticky; top:0; z-index:100;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  margin:0 0 16px; padding:10px 12px;
+  border-radius:16px;
+  border:1px solid rgba(150,170,255,.28);
+  background:linear-gradient(135deg, rgba(20,24,52,.95), rgba(36,22,64,.93));
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 32px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.hermes-nav::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.08) 48%, transparent 65%);
+  transform:translateX(-120%); animation:hermesNavShine 5.5s ease-in-out infinite;
+}
+@keyframes hermesNavShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.hermes-nav{ position:sticky; overflow:hidden; }
+.hermes-nav a{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:36px; padding:8px 12px; border-radius:11px;
+  color:#e5eeff; text-decoration:none; font-size:13px; font-weight:800;
+  border:1px solid rgba(130,160,255,.22);
+  background:rgba(90,140,255,.12);
+  box-shadow:0 0 0 rgba(0,240,255,0);
+  transition: transform .12s ease, box-shadow .15s ease, background .15s ease;
+}
+.hermes-nav a:active{ background:rgba(90,168,255,.24); transform:scale(.97); }
+.hermes-nav .nav-home{
+  background:linear-gradient(135deg, rgba(0,240,255,.20), rgba(122,92,255,.22));
+  border-color:rgba(0,240,255,.35); color:#f2ffff;
+  box-shadow:0 0 16px rgba(0,240,255,.18);
+}
+.hermes-nav .nav-mid{
+  flex:1 1 auto; text-align:center;
+  font-size:12px; font-weight:800; color:#c3d0f5;
+  padding:6px 10px; border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(150,170,255,.16);
+}
+.hermes-nav .nav-side{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.hermes-nav .disabled{
+  color:#667089; font-size:13px; font-weight:700; padding:8px 10px; pointer-events:none;
+}
+
+/* hermes-detail-theme + effects */
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  position:relative;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  padding-left:max(12px, env(safe-area-inset-left));
+  padding-right:max(12px, env(safe-area-inset-right));
+  padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important;
+  line-height:1.65;
+}
+body::before{
+  content:""; pointer-events:none; position:fixed; inset:0; z-index:0; opacity:.55;
+  background:
+    radial-gradient(700px 360px at 12% -8%, rgba(109,92,255,.22), transparent 60%),
+    radial-gradient(560px 300px at 100% 0%, rgba(0,229,255,.14), transparent 55%),
+    radial-gradient(520px 280px at 70% 100%, rgba(255,78,205,.10), transparent 50%);
+}
+body > *{ position:relative; z-index:1; }
+img,video{ max-width:100%; height:auto; }
+a{ word-break:break-word; }
+.container, .main, .wrap{ max-width:860px; margin-left:auto; margin-right:auto; }
+
+/* cards / common */
+.project-card, .card, .project{
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, filter .16s ease;
+}
+.project-card, .card, .project{
+  border-radius:14px !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.20);
+}
+.project-card:hover, .card:hover, .project:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 36px rgba(0,0,0,.26), 0 0 0 1px rgba(120,160,255,.14);
+}
+.project-card:active, .card:active, .project:active{ transform:translateY(0); }
+.theme-box, .banner, .insight{
+  border-radius:14px !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.16);
+}
+.theme-box{
+  position:relative; overflow:hidden;
+}
+.theme-box::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.08) 50%, transparent 65%);
+  transform:translateX(-130%); animation:hermesSweep 6s ease-in-out infinite;
+}
+@keyframes hermesSweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.card-name, .card-title, .project-name, .theme, h1, h2{ letter-spacing:.2px; }
+.card-links a, .card-link, .project-name a{
+  border-radius:10px; padding:6px 10px; display:inline-block;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.card-links a:hover, .card-link:hover{ box-shadow:0 0 14px rgba(90,168,255,.2); }
+
+/* 晚报 */
+.hero{
+  border-radius:0 0 22px 22px;
+  box-shadow:0 18px 44px rgba(0,0,0,.28);
+  position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(500px 220px at 70% 0%, rgba(255,255,255,.14), transparent 60%);
+}
+.nav{ gap:8px !important; }
+.nav-pill{
+  min-height:34px !important; border-radius:999px !important;
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.nav-pill:hover{ transform:translateY(-1px); }
+.card-grid{ gap:14px !important; }
+.card{ border-radius:14px !important; }
+.card-link{ min-height:34px !important; border-radius:10px !important; }
+
+/* 周榜 */
+.domain-title{
+  border-radius:0 10px 10px 0;
+  padding:6px 10px !important;
+  background:linear-gradient(90deg, rgba(108,92,231,.16), rgba(108,92,231,.04));
+  box-shadow:0 0 18px rgba(108,92,231,.08);
+}
+.project{
+  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(180deg, rgba(255,255,255,.02), transparent);
+}
+.project-header{ gap:12px; }
+.project-stars{
+  background:rgba(243,156,18,.12);
+  border:1px solid rgba(243,156,18,.28);
+  border-radius:999px;
+  padding:4px 10px;
+  box-shadow:0 0 12px rgba(243,156,18,.12);
+}
+
+/* rank pulse */
+.card-rank, .card-idx, .rank-num{
+  text-shadow:0 0 12px rgba(255,180,80,.25);
+}
+
+@media (max-width:480px){
+  .hermes-nav{ padding:8px 10px; border-radius:14px; }
+  .hermes-nav a{ min-height:34px; padding:7px 10px; font-size:12px; }
+  .hermes-nav .nav-mid{ font-size:11px; width:100%; order:3; }
+  .card-grid{ grid-template-columns:1fr !important; }
+  .hero-title{ font-size:28px !important; }
+  body{ font-size:15px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .hermes-nav::before, .theme-box::after{ animation:none !important; }
+  .project-card, .card, .project, .nav-pill{ transition:none !important; }
+}
+
+
+/* ===== hermes-neon-v3 全站统一主题 · 霓虹深空 ===== */
+body{background:#05060f !important;}
+body::before{
+  opacity:.85;
+  background:
+    radial-gradient(900px 480px at 8% -10%, rgba(122,92,255,.20), transparent 60%),
+    radial-gradient(700px 420px at 105% 5%, rgba(0,240,255,.14), transparent 55%),
+    radial-gradient(640px 380px at 50% 110%, rgba(255,60,172,.12), transparent 55%) !important;
+}
+
+/* 标题渐变字 */
+h1,.hero-title,.theme{
+  background:linear-gradient(92deg,#9db4ff 0%,#7af7ff 45%,#ff8fe0 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent !important;-webkit-text-fill-color:transparent;
+  letter-spacing:.3px;
+}
+h1{text-shadow:none;}
+
+/* ---- TOP5 页 ---- */
+.badge{
+  background:rgba(122,92,255,.15)!important;border:1px solid rgba(122,92,255,.45)!important;
+  color:#c3b2ff!important;border-radius:999px!important;padding:3px 12px!important;
+  box-shadow:0 0 12px rgba(122,92,255,.25);
+}
+.card{
+  background:linear-gradient(165deg,rgba(24,20,56,.94),rgba(10,12,30,.98))!important;
+  border:1px solid rgba(150,170,255,.16)!important;border-radius:18px!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(122,180,255,.4)!important;
+  box-shadow:0 20px 44px rgba(0,0,0,.5), 0 0 24px rgba(90,140,255,.18)!important;
+}
+.name{color:#f2f5ff!important;text-shadow:0 0 14px rgba(140,170,255,.25);}
+.stars{
+  color:#ffc857!important;background:rgba(255,200,87,.08);
+  border:1px solid rgba(255,200,87,.3);border-radius:999px;padding:3px 10px;
+  text-shadow:0 0 10px rgba(255,200,87,.3);
+}
+.repo a{color:#7af7ff!important;}
+.desc{color:#c9d2f2!important;}
+.why{
+  background:rgba(10,14,34,.8)!important;border-left:3px solid #00e5ff!important;
+  border-radius:4px 12px 12px 4px!important;color:#aeb9e2!important;
+}
+.why b{color:#ffc857!important;}
+.medal{filter:drop-shadow(0 0 8px rgba(255,200,87,.5));}
+.sub,.meta,.date,.footer,.upd,.tip{color:#7d88ad!important;}
+.footer{border-top:none!important;}
+.nav a{
+  background:rgba(122,92,255,.12)!important;border:1px solid rgba(122,92,255,.35)!important;
+  color:#c3d0f5!important;border-radius:999px!important;
+}
+.nav a:hover{box-shadow:0 0 14px rgba(122,92,255,.35);}
+
+/* ---- 周榜页 ---- */
+.banner{
+  background:rgba(14,18,44,.8)!important;border:1px solid rgba(0,229,255,.28)!important;
+  color:#aebadf!important;box-shadow:inset 0 0 24px rgba(0,229,255,.05)!important;
+}
+.domain-title{
+  background:linear-gradient(90deg,rgba(122,92,255,.22),rgba(0,240,255,.06))!important;
+  border-left:3px solid #00e5ff!important;color:#fff!important;
+  text-shadow:0 0 14px rgba(0,229,255,.35);
+}
+.project{
+  background:linear-gradient(165deg,rgba(22,20,52,.95),rgba(10,12,30,.98))!important;
+  border:1px solid rgba(150,170,255,.15)!important;border-radius:16px!important;
+}
+.project:hover{
+  transform:translateY(-3px);
+  border-color:rgba(122,180,255,.38)!important;
+  box-shadow:0 20px 44px rgba(0,0,0,.5), 0 0 24px rgba(90,140,255,.16)!important;
+}
+.project-name a{color:#f2f5ff!important;}
+.project-name a:hover{text-shadow:0 0 10px rgba(122,247,255,.5);}
+.project-stars{
+  background:rgba(255,200,87,.1)!important;border:1px solid rgba(255,200,87,.32)!important;
+  color:#ffc857!important;text-shadow:0 0 10px rgba(255,200,87,.3);
+}
+.project-usage{color:#c2cbec!important;}
+.project-meta{color:#7d88ad!important;}
+.insight{
+  background:linear-gradient(165deg,rgba(24,20,56,.94),rgba(10,12,30,.98))!important;
+  border:1px solid rgba(122,92,255,.3)!important;color:#c2cbec!important;
+}
+
+/* ---- 晚报页：CSS 变量整体换肤为全站霓虹色 ---- */
+:root{
+  --bg:#06081a;--surface:#0f1330;--card:#141940;--card-hover:#1a2150;
+  --border:#2a3468;--text:#eef1ff;--text-dim:#aab4dd;
+  --accent:#00e5ff;--accent2:#7a5cff;
+  --gradient:linear-gradient(135deg,#7a5cff 0%,#00c8ff 60%,#00e5ff 100%);
+  --gradient-soft:linear-gradient(135deg,rgba(122,92,255,.18),rgba(0,229,255,.1));
+}
+.nav{background:rgba(6,8,26,.92)!important;}
+.section-badge{box-shadow:0 0 12px rgba(0,229,255,.35);}
+
+/* ---- 全站动态背景层（首页同款深空特效）---- */
+.hermes-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.hb-orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;will-change:transform;}
+.hb-o1{width:380px;height:380px;left:-100px;top:-80px;background:radial-gradient(circle,rgba(122,92,255,.85),transparent 70%);}
+.hb-o2{width:320px;height:320px;right:-90px;top:8%;background:radial-gradient(circle,rgba(0,240,255,.5),transparent 70%);}
+.hb-o3{width:300px;height:300px;left:15%;bottom:-100px;background:radial-gradient(circle,rgba(255,60,172,.4),transparent 70%);}
+.hb-grid{
+  position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 72%);
+}
+.hb-stars{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.5px 1.5px at 30% 70%,rgba(255,255,255,.45),transparent),
+    radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,.55),transparent),
+    radial-gradient(1.5px 1.5px at 85% 15%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 55% 80%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1.2px 1.2px at 42% 32%,rgba(160,220,255,.6),transparent),
+    radial-gradient(1px 1px at 22% 52%,rgba(255,200,240,.5),transparent);
+}
+.hb-scan{
+  position:absolute;left:0;right:0;height:140px;top:-140px;
+  background:linear-gradient(180deg,transparent,rgba(0,240,255,.09),transparent);
+}
+@media (prefers-reduced-motion:no-preference){
+  .hb-orb{animation:hbFloat 14s ease-in-out infinite;}
+  .hb-o2{animation-duration:17s;animation-delay:-4s;}
+  .hb-o3{animation-duration:19s;animation-delay:-7s;}
+  @keyframes hbFloat{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(40px,-30px) scale(1.08)}
+    66%{transform:translate(-30px,25px) scale(.95)}
+  }
+  .hb-stars{animation:hbTwinkle 4s ease-in-out infinite alternate;}
+  @keyframes hbTwinkle{from{opacity:.45}to{opacity:1}}
+  .hb-scan{animation:hbScan 7.5s linear infinite;}
+  @keyframes hbScan{from{transform:translateY(0)}to{transform:translateY(calc(100vh + 280px))}}
+
+  /* 入场动画 + 顶部流光 */
+  @keyframes hermesFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .card,.project{animation:hermesFadeUp .55s ease backwards;}
+  .card:nth-child(1),.project:nth-child(1){animation-delay:.03s}
+  .card:nth-child(2),.project:nth-child(2){animation-delay:.08s}
+  .card:nth-child(3),.project:nth-child(3){animation-delay:.13s}
+  .card:nth-child(4),.project:nth-child(4){animation-delay:.18s}
+  .card:nth-child(5),.project:nth-child(5){animation-delay:.23s}
+  .card:nth-child(6),.project:nth-child(n+6){animation-delay:.28s}
+  @keyframes hermesBeam{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  body::after{
+    content:"";position:fixed;top:0;left:0;right:0;height:2px;z-index:999;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#00e5ff,#7a5cff,#ff3cac,transparent);
+    animation:hermesBeam 6s linear infinite;opacity:.8;
+  }
+}
+}
+
+/* ===== hermes-neon-v4 组件/布局精修 · Linear 设计语言 ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+body{font-family:'Inter',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-feature-settings:'cv01','ss03';}
+
+/* --- 排版：负字距标题层级 --- */
+h1{letter-spacing:-.8px !important;font-weight:600;}
+.theme{font-size:24px !important;letter-spacing:-.6px !important;font-weight:600;}
+.hero-title{letter-spacing:-1px !important;}
+.sub{font-size:14px !important;letter-spacing:-.16px;}
+.name,.project-name a{letter-spacing:-.2px;font-weight:600;}
+.desc,.project-usage{letter-spacing:-.11px;line-height:1.65;}
+
+/* --- 卡片：半透明亮度分层（Linear elevation model）--- */
+.card,.project{
+  background:rgba(255,255,255,.028) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.card:hover,.project:hover{
+  background:rgba(255,255,255,.05) !important;
+  border-color:rgba(255,255,255,.14) !important;
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(0,0,0,.35) !important;
+}
+.card,.project{padding:18px 20px;}
+
+/* --- 徽章/星数：药丸组件 --- */
+.stars,.project-stars{
+  background:transparent !important;
+  border:1px solid rgba(255,200,87,.35) !important;
+  border-radius:9999px !important;
+  font-size:12px !important;font-weight:500;
+  padding:3px 10px !important;white-space:nowrap;
+  text-shadow:none !important;
+}
+.badge{
+  background:transparent !important;border:1px solid rgba(122,92,255,.5) !important;
+  border-radius:9999px !important;font-size:11px !important;font-weight:500;
+  letter-spacing:.02em;padding:3px 11px !important;
+}
+.card-idx,.section-badge{border-radius:9999px !important;font-weight:500;}
+
+/* --- 用途说明块：内凹面板（inset sunken）--- */
+.why,.project-usage{
+  background:rgba(0,0,0,.25) !important;
+  box-shadow:rgba(0,0,0,.2) 0 0 12px 0 inset !important;
+  border-left:none !important;border-radius:8px !important;
+  padding:10px 12px !important;font-size:13px !important;
+}
+.why b{color:#ffc857 !important;}
+
+/* --- 周榜分组标题：药丸头 --- */
+.domain-title{
+  display:inline-block;background:rgba(122,92,255,.12) !important;
+  border:1px solid rgba(122,92,255,.3);border-radius:9999px !important;
+  font-size:13px !important;font-weight:600;letter-spacing:-.1px;
+  padding:6px 16px !important;margin-bottom:14px !important;
+  text-shadow:none !important;
+}
+.domain{margin-bottom:28px;}
+
+/* --- 导航栏：Linear 精修 --- */
+.hermes-nav{
+  background:rgba(10,11,22,.82) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.hermes-nav::before{display:none;}
+.hermes-nav a{
+  background:rgba(255,255,255,.04) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:6px !important;font-weight:500;color:#d0d6e0 !important;
+}
+.hermes-nav a:hover{color:#f7f8f8 !important;background:rgba(255,255,255,.08) !important;}
+.hermes-nav .nav-home{
+  background:linear-gradient(135deg,rgba(94,106,210,.85),rgba(113,112,255,.85)) !important;
+  border-color:transparent !important;color:#fff !important;
+}
+.hermes-nav .nav-mid{
+  background:transparent !important;border:none !important;
+  color:#8a8f98 !important;font-weight:500;
+}
+
+/* --- TOP5 页面布局节奏 --- */
+.rank{margin-bottom:10px;}
+.repo{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace !important;font-size:11.5px !important;}
+.meta{font-size:11px;letter-spacing:-.05px;}
+
+/* --- 链接交互 --- */
+.project-name a:hover{color:#828fff !important;text-shadow:none !important;}
+.repo a:hover{color:#828fff !important;}
+
+/* --- insight 汇总块 --- */
+.insight{
+  background:rgba(255,255,255,.03) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:12px !important;backdrop-filter:blur(6px);
+}
+
+@media (max-width:480px){
+  .card,.project{padding:15px 16px;}
+  h1{letter-spacing:-.5px !important;}
+}
+
+
+/* ===== hermes-neon-v5.5 晚报归一化 · 与日报/周榜同骨架 ===== */
+
+/* 1) 隐藏晚报自带的第二条药丸导航（hermes-nav 已提供导航） */
+body > nav.nav, nav.nav:not(.hermes-nav){display:none !important;}
+
+/* 2) 全宽渐变大 hero → V3 紧凑左对齐头部 */
+header.hero, .hero{
+  background:transparent !important;
+  background-image:none !important;
+  padding:6px 0 14px !important;
+  text-align:left !important;
+  border:0 !important;
+  overflow:visible !important;
+}
+.hero::before{display:none !important;content:none !important;}
+.hero-date{font-size:12.5px !important;opacity:.7 !important;letter-spacing:.06em !important;}
+.hero-title{
+  font-size:22px !important;font-weight:600 !important;letter-spacing:-.8px !important;
+  margin:6px 0 6px !important;
+}
+.hero-sub{font-size:13.5px !important;opacity:.6 !important;margin:0 0 12px !important;font-weight:400 !important;}
+.hero-stats{justify-content:flex-start !important;gap:8px !important;}
+.hero-stat{
+  background:rgba(255,255,255,.028) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:12px !important;
+  min-width:0 !important;padding:7px 12px !important;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.hero-stat-num{font-size:17px !important;font-weight:800 !important;}
+.hero-stat-label{font-size:10.5px !important;opacity:.65 !important;}
+
+/* 3) 容器宽度 1200 → 860（与日报 .wrap 对齐） */
+.main{max-width:860px !important;margin:0 auto !important;padding:8px 0 40px !important;}
+
+/* 4) 卡片网格 双列 → 单列（与日报一致）—— 作用域限定晚报（.main 内） */
+.main .card-grid{grid-template-columns:1fr !important;gap:14px !important;}
+
+/* 5) 分区标题节奏对齐日报 —— 仅晚报 */
+.main .section{margin-bottom:34px !important;}
+.main .section-title{
+  font-size:17px !important;font-weight:700 !important;
+  padding-bottom:10px !important;margin-bottom:16px !important;
+  border-bottom:1px solid rgba(150,170,255,.18) !important;
+}
+
+/* 6) 卡片内边距统一 —— 仅晚报（圆角不覆盖：晚报自身 --radius:12px 与日报一致） */
+.main .card{padding:18px 20px !important;}
+
+/* 7) 字体栈对齐日报 —— 仅晚报外壳（不写 body，避免波及日报） */
+.hero, .main{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif !important;
+}
+
+@media (max-width:480px){
+  .hero-title{font-size:21px !important;}
+  .main{padding:4px 0 28px !important;}
+  .main .card{padding:15px 16px !important;}
+}
+
+
+/* ===== hermes-fav 收藏按钮（⭐ star，一键）===== */
+.fav-btn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;
+  font-size:11.5px;line-height:1.7;font-family:inherit;border:1px solid rgba(150,170,255,.35);
+  background:rgba(120,140,255,.10);color:#c8d4ff;cursor:pointer;vertical-align:middle;
+  transition:background .18s,border-color .18s,color .18s;-webkit-tap-highlight-color:transparent;}
+.fav-btn:hover{background:rgba(120,140,255,.20);border-color:rgba(150,170,255,.6);}
+.fav-btn:active{transform:scale(.96);}
+.fav-btn.on{border-color:rgba(0,229,255,.55);background:rgba(0,229,255,.14);color:#7af7ff;}
+.fav-btn.busy{opacity:.55;pointer-events:none;}
+.fav-gear{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99;
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(150,170,255,.30);background:rgba(18,22,40,.86);color:#c8d4ff;font-size:16px;
+  cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 22px rgba(0,0,0,.45);}
+.fav-gear:active{transform:scale(.94);}
+.fav-toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(8px);z-index:100;max-width:86vw;padding:9px 14px;border-radius:12px;
+  background:rgba(18,22,40,.96);border:1px solid rgba(150,170,255,.28);color:#dbe4ff;font-size:13px;
+  line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+  box-shadow:0 8px 28px rgba(0,0,0,.5);}
+.fav-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.fav-mask{position:fixed;inset:0;z-index:101;background:rgba(4,6,14,.72);display:none;
+  align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.fav-mask.show{display:flex;}
+.fav-box{width:100%;max-width:420px;background:#12162a;border:1px solid rgba(150,170,255,.24);
+  border-radius:16px;padding:18px 18px 14px;color:#dbe4ff;font-size:13.5px;line-height:1.6;
+  box-shadow:0 18px 60px rgba(0,0,0,.6);}
+.fav-box h3{margin:0 0 8px;font-size:15px;color:#9db4ff;font-weight:700;}
+.fav-box p{margin:0 0 10px;color:#8b97b8;font-size:12.5px;}
+.fav-box input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;
+  border:1px solid rgba(150,170,255,.28);background:rgba(8,10,20,.85);color:#dbe4ff;font-size:13px;
+  font-family:ui-monospace,Menlo,monospace;}
+.fav-box .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.fav-box button{flex:1;min-width:88px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:13px;
+  font-family:inherit;border:1px solid rgba(150,170,255,.30);background:rgba(120,140,255,.14);color:#c8d4ff;}
+.fav-box button.primary{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.45);color:#7af7ff;font-weight:600;}
+.fav-box a{color:#7af7ff;text-decoration:none;border-bottom:1px dashed rgba(122,247,255,.4);}
+@media (max-width:480px){.fav-btn{margin-left:6px;padding:2px 8px;font-size:11px;}
+  .fav-gear{width:34px;height:34px;font-size:15px;right:10px;}}
+</style></head><body>
+<div class="hermes-bg"><div class="hb-orb hb-o1"></div><div class="hb-orb hb-o2"></div><div class="hb-orb hb-o3"></div><div class="hb-grid"></div><div class="hb-stars"></div><div class="hb-scan"></div></div><div class="container">
+<!--hermes-nav-start--><nav class="hermes-nav" aria-label="页面导航"><div class="nav-side"><a class="nav-home" href="../../首页.html">🏠 首页</a></div><div class="nav-mid">2026年第52周 · 周榜</div><div class="nav-side"><a href="../2026年第51周/GitHub周榜.html">← 上篇</a><span class="disabled">下篇 →</span></div></nav><!--hermes-nav-end-->
+
+<div class="theme">📊 GitHub 周榜</div>
+<div class="date">2026年第52周 · 2026-12-27 20:00 CST · 数据源：GitHub Trending 周榜 + GitHub REST API 实时实测</div>
+<div class="banner">📡 本次运行在线抓取，无离线缓存、无往期榜单重排。涨星数取自 GitHub Trending 周榜（weekly）页面本次实测的「stars this week」原始值；总星数、主语言、许可证、创建时间、最近推送时间由 GitHub REST API 于本次运行逐个实时拉取核对。本期共 15 个入榜项目，分 7 个领域，全部为本周真实涨星数据。</div>
+<div class="domain"><div class="domain-title">🖥️ 桌面应用与界面</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">现代 Windows 任务管理器</a></div>
+    <div class="project-stars">+11,333⭐</div>
+  </div>
+  <div class="project-meta">Ray-lea/Argus · Rust · AGPL-3.0 · 创建 2026-10-12 · 最近推送 2026-12-27 · 总 39,333⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>用 Rust 和 GPUI 重写的 Windows 任务管理器，界面现代、启动快、信息密度高，支持简体中文。<br><b>用途：</b>系统卡顿想立刻看清是哪个进程在吃 CPU、内存、磁盘；替代自带任务管理器的日常工具，也能当 Rust 桌面开发的学习样本。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">本地优先的会议 AI 笔记</a></div>
+    <div class="project-stars">+3,827⭐</div>
+  </div>
+  <div class="project-meta">fastrepl/anarlog · Rust · MIT · 创建 2024-12-09 · 最近推送 2026-12-27 · 总 14,772⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>开源、本地优先的会议 AI 记事本：不派机器人入会，记录存在本地 SQLite，自带 API key（BYOK），客户端用 Rust 和 GPUI 原生实现。<br><b>用途：</b>线上会议既要留记录又不想让第三方机器人进会议室；会后自动整理要点，录音和纪要只留在自己机器上。</div>
+</div>
+</div>
+<div class="domain"><div class="domain-title">🎨 视觉与视频生成</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">用代码拍产品发布片</a></div>
+    <div class="project-stars">+8,807⭐</div>
+  </div>
+  <div class="project-meta">Leonxlnx/cinetic · TypeScript · MIT · 创建 2026-09-28 · 最近推送 2026-12-26 · 总 14,026⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>把产品发布片和动效设计交给编码 Agent 用代码生成，镜头、节奏、转场都写在代码里，产出电影感的宣传片。<br><b>用途：</b>独立开发者做上线宣传、团队做功能演示视频时，改脚本就等于改片子，不用开剪辑软件，也不用反复导素材。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/google/GNM" target="_blank" rel="noopener">参数化人体模型与感知栈</a></div>
+    <div class="project-stars">+7,764⭐</div>
+  </div>
+  <div class="project-meta">google/GNM · Python · Apache-2.0 · 创建 2026-03-23 · 最近推送 2026-12-21 · 总 10,356⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>Google 开源的人体模型与感知生态，先放出的是 GNM Head：参数化三维头部模型，配一整套感知与重建代码。<br><b>用途：</b>做虚拟形象、数字人、AR 试戴或头部重建时当底座；做人体三维感知研究也能直接拿现成模型和权重开跑。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/hacksider/Deep-Live-Cam" target="_blank" rel="noopener">单图实时换脸</a></div>
+    <div class="project-stars">+2,782⭐</div>
+  </div>
+  <div class="project-meta">hacksider/Deep-Live-Cam · Python · AGPL-3.0 · 创建 2023-09-24 · 最近推送 2026-12-27 · 总 102,552⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>只要一张照片就能做实时换脸和一键视频深度伪造，全部本地运行，开源实现。<br><b>用途：</b>影视与短视频特效、虚拟主播的形象替换，也能给深度伪造检测研究造样本；用在他人肖像上必须先取得授权。</div>
+</div>
+</div>
+<div class="domain"><div class="domain-title">🧰 Agent 技能与开发工具</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">把网站逆向成 API 客户端</a></div>
+    <div class="project-stars">+6,164⭐</div>
+  </div>
+  <div class="project-meta">kalil0321/reverse-api-engineer · Python · MIT · 创建 2025-12-23 · 最近推送 2026-12-26 · 总 13,514⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>让编码 Agent 逆向任意网站，产出带类型定义的 API 客户端，支持 Claude Code、Codex、Cursor 和 OpenCode。<br><b>用途：</b>官方没开放接口的数据源，用它自己造一个可复用的客户端；做数据采集或内部工具集成时，省掉手写爬虫和解析层。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">近四千个 Agent 技能合集</a></div>
+    <div class="project-stars">+3,392⭐</div>
+  </div>
+  <div class="project-meta">sickn33/agentic-awesome-skills · Python · MIT · 创建 2026-01-14 · 最近推送 2026-12-27 · 总 55,308⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>收录 3,978 个以上可复用的 AI Agent 技能，适配 Claude Code、Codex、Cursor、Gemini CLI，另配 AAS Core 做本地目录检索。<br><b>用途：</b>给编码 Agent 快速配技能，不用从零写；当技能目录用，按场景挑现成的装进自己项目，省掉反复试错。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/Jakubantalik/transitions.dev" target="_blank" rel="noopener">界面动效库与动效 Agent</a></div>
+    <div class="project-stars">+1,165⭐</div>
+  </div>
+  <div class="project-meta">Jakubantalik/transitions.dev · HTML · NOASSERTION · 创建 2026-04-21 · 最近推送 2026-12-27 · 总 8,269⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>收录 66 个打磨过的界面过渡动效，外加一个 UI 动效 Agent 和配套技能包，能直接嵌进现有工作流。<br><b>用途：</b>前端做页面切换、弹窗、列表动效时直接抄现成实现；让编码 Agent 按这套规范改动效，风格不会乱。</div>
+</div>
+</div>
+<div class="domain"><div class="domain-title">🛡️ 安全与红队</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener">开源渗透测试工作台</a></div>
+    <div class="project-stars">+3,738⭐</div>
+  </div>
+  <div class="project-meta">openhackai/OpenHack · TypeScript · AGPL-3.0 · 创建 2026-05-23 · 最近推送 2026-12-27 · 总 6,075⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>自称第一的开源渗透测试 harness，把扫描、验证、利用到出报告串成一条流水线，并让 AI Agent 参与其中。<br><b>用途：</b>授权范围内的资产自测和内部攻防演练；把重复的踩点、验证步骤交给 Agent 跑，人力留给真正的判断和决策。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">LLM 漏洞扫描器</a></div>
+    <div class="project-stars">+2,811⭐</div>
+  </div>
+  <div class="project-meta">NVIDIA/garak · Python · Apache-2.0 · 创建 2023-05-10 · 最近推送 2026-12-22 · 总 13,428⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>NVIDIA 维护的大模型漏洞扫描器，用一批探针检测提示注入、越狱、数据泄露、幻觉等风险。<br><b>用途：</b>上线前给自家模型或 RAG 应用做一遍安全体检；也能当红队演练的自动化基线，每次改提示词都能回归。</div>
+</div>
+</div>
+<div class="domain"><div class="domain-title">📈 金融与情报分析</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener">个人交易 Agent</a></div>
+    <div class="project-stars">+3,586⭐</div>
+  </div>
+  <div class="project-meta">HKUDS/Vibe-Trading · Python · MIT · 创建 2026-04-01 · 最近推送 2026-12-26 · 总 44,128⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>HKUDS 出的个人交易 Agent，用自然语言把行情分析、策略回测和交易流程串起来。<br><b>用途：</b>想试 AI 辅助交易研究，用它验证策略想法、盯盘和整理行情结论；偏研究用途，实盘前务必自行评估风险。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">自建 AI 新闻雷达</a></div>
+    <div class="project-stars">+2,691⭐</div>
+  </div>
+  <div class="project-meta">Thysrael/Horizon · Python · MIT · 创建 2026-02-20 · 最近推送 2026-12-27 · 总 20,290⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>自建的 AI 新闻雷达，按自己定的信源和主题抓取，每天自动生成中英双语简报。<br><b>用途：</b>不想被平台算法喂新闻，就自己定信源、定主题，每天早上收一份专属日报；适合盯某个行业或技术方向。</div>
+</div>
+</div>
+<div class="domain"><div class="domain-title">⚙️ AI 基础设施</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener">面向 AI 训练的高性能分布式文件系统</a></div>
+    <div class="project-stars">+2,021⭐</div>
+  </div>
+  <div class="project-meta">deepseek-ai/3FS · C++ · MIT · 创建 2025-02-27 · 最近推送 2026-12-25 · 总 12,920⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>DeepSeek 开源的高性能分布式文件系统，专门针对 AI 训练与推理负载设计。<br><b>用途：</b>自建训练集群要存海量小文件和 checkpoint，用它替代通用文件系统；做推理服务时也能压低读取延迟。</div>
+</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener">AI 工程平台</a></div>
+    <div class="project-stars">+1,207⭐</div>
+  </div>
+  <div class="project-meta">mlflow/mlflow · Python · Apache-2.0 · 创建 2018-06-05 · 最近推送 2026-12-27 · 总 30,579⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>开源的 AI 工程平台，覆盖 Agent、LLM 和机器学习模型的实验追踪、评估、部署与监控。<br><b>用途：</b>训练和微调要记参数、比实验、管模型版本，用它当统一台账；接上 LLM 应用后还能做评测和线上监控。</div>
+</div>
+</div>
+<div class="domain"><div class="domain-title">🏠 自托管应用</div>
+<div class="project">
+  <div class="project-header">
+    <div class="project-name"><a href="https://github.com/immich-app/immich" target="_blank" rel="noopener">自托管相册</a></div>
+    <div class="project-stars">+2,331⭐</div>
+  </div>
+  <div class="project-meta">immich-app/immich · TypeScript · AGPL-3.0 · 创建 2022-02-03 · 最近推送 2026-12-26 · 总 124,387⭐ · 实测窗口 12/20→12/27</div>
+  <div class="project-usage"><b>一句话简介：</b>高性能自托管照片与视频管理方案：手机自动备份、时间线浏览、人脸识别、地图和相册共享都在自己手里。<br><b>用途：</b>不想把家庭照片放在第三方云上，就在 NAS 或小主机上自建一个；用来替代 iCloud 或 Google Photos。</div>
+</div>
+</div>
+<div class="insight"><b>本周看点</b><br>前三名：<br>🥇 <a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" style="color:#58a6ff;text-decoration:none">Ray-lea/Argus</a> — +11,333⭐<br>🥈 <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" style="color:#58a6ff;text-decoration:none">Leonxlnx/cinetic</a> — +8,807⭐<br>🥉 <a href="https://github.com/google/GNM" target="_blank" rel="noopener" style="color:#58a6ff;text-decoration:none">google/GNM</a> — +7,764⭐<br><br>主线很清楚：一是「Agent 干活的范围继续外扩」——从逆向网站造 API 客户端、给 Agent 装现成技能库，到直接指挥 Agent 出发布片；二是本地优先的老实用法回潮，会议笔记、相册、人脸识别都在往自己机器上搬，数据不出门成了卖点；三是安全侧被认真对待，渗透测试 harness 和 LLM 漏洞扫描同时上榜，说明大家开始给 AI 应用补「上线前体检」这一环。</div>
+<div class="footer">GitHub 周榜 · 2026年第52周 · 数据实测于 2026-12-27 20:00 CST</div>
+</div>
+
+<!--hermes-fav-start--><script data-f1="sYn8DPvCssd2gAxkmlFZb5sOvkfS3N4" data-f2="=ZodSd2YsF2+Segc1auhJScIK4neWFu" data-f3="A58sJJay4k1pRavcktGVVRQm8G2rDI"><!-- fav -->
+(function(){
+  var TK='hermesGhToken', SK='hermesStars';
+  var _sc=document.currentScript, _ds=(_sc&&_sc.dataset)||{};
+  var _tok=null,_tokP=null;
+  function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+  function stars(){try{return JSON.parse(ls(SK)||'{}')||{}}catch(e){return {}}}
+  function saveStars(o){lsSet(SK,JSON.stringify(o))}
+  function repoOf(a){
+    var m=(a.getAttribute('href')||'').match(/^https?:\/\/github\.com\/([^\/?#]+)\/([^\/?#]+)/i);
+    if(!m)return null;
+    return m[1]+'/'+m[2].replace(/\.git$/i,'');
+  }
+  /* ---- L2/L3/L4/L5 密钥：5 段 / 逆序 / 每字节 +37 / 变量名伪装 ---- */
+  var _a1=[130, 183, 97, 223, 124, 208, 135], _a2=[128, 184, 47, 178, 173, 178, 186], _a3=[147, 122, 196, 182, 37, 55], _a4=[54, 37, 44, 109, 238, 135], _a5=[55, 45, 93, 236, 192, 8];
+  /* ---- L7 域名绑定：密钥再异或一段由 hostname 派生的掩码 ---- */
+  function hm(){
+    var h=location.hostname||'',x=5381,i;
+    for(i=0;i<h.length;i++) x=((x*33)^h.charCodeAt(i))>>>0;
+    if(!x)x=1;
+    var o=new Uint8Array(32);
+    for(i=0;i<32;i++){ x=(x*1664525+1013904223)>>>0; o[i]=(x>>>16)&255; }
+    return o;
+  }
+  function kb(){
+    var all=_a1.concat(_a2,_a3,_a4,_a5).reverse();
+    var m=hm(), out=new Uint8Array(all.length);
+    for(var i=0;i<all.length;i++) out[i]=(((all[i]-37+256)&255)^m[i&31]);
+    return out;
+  }
+  /* ---- L6 密文拆 3 段 / 各段逆序 / 交错存放于 script 的 data-f* 属性 ---- */
+  function _rev(x){return x?x.split('').reverse().join(''):''}
+  function blob(){
+    var a=_rev(_ds.f1||''),b=_rev(_ds.f2||''),c=_rev(_ds.f3||'');
+    if(!a&&!b&&!c)return '';
+    var n=Math.max(a.length,b.length,c.length),o='',i;
+    for(i=0;i<n;i++){if(i<a.length)o+=a[i];if(i<b.length)o+=b[i];if(i<c.length)o+=c[i];}
+    return o;
+  }
+  function b64d(x){
+    var bin=atob(x), out=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+    return out;
+  }
+  function b64e(u){
+    var x='';for(var i=0;i<u.length;i++)x+=String.fromCharCode(u[i]);
+    return btoa(x);
+  }
+  function keyObj(u){return crypto.subtle.importKey('raw',kb(),{name:'AES-GCM'},false,[u]);}
+  function ensureTok(){
+    if(_tokP)return _tokP;
+    var local=ls(TK);
+    if(local){_tok=local;_tokP=Promise.resolve(local);return _tokP;}
+    var bl=blob();
+    if(!bl||bl.length<24||!crypto.subtle){_tok='';_tokP=Promise.resolve('');return _tokP;}
+    _tokP=keyObj('decrypt').then(function(k){
+      var raw=b64d(bl), iv=raw.slice(0,12), ct=raw.slice(12);
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct);
+    }).then(function(pt){_tok=new TextDecoder().decode(pt);return _tok;})
+      .catch(function(){_tok='';return '';});
+    return _tokP;
+  }
+  function seal(tok){
+    return keyObj('encrypt').then(function(k){
+      var iv=crypto.getRandomValues(new Uint8Array(12));
+      return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)).then(function(ct){
+        var o=new Uint8Array(12+ct.byteLength);
+        o.set(iv,0);o.set(new Uint8Array(ct),12);
+        return b64e(o);
+      });
+    });
+  }
+  var toastEl,toastT;
+  function toast(msg,ms){
+    if(!toastEl){toastEl=document.createElement('div');toastEl.className='fav-toast';document.body.appendChild(toastEl);}
+    toastEl.textContent=msg;toastEl.classList.add('show');
+    clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},ms||2600);
+  }
+  function paint(btn,on,busy){
+    btn.classList.toggle('on',!!on);btn.classList.toggle('busy',!!busy);
+    btn.textContent=busy?'…':(on?'✅ 已收藏':'⭐ 收藏');
+  }
+  function star(repo,token){
+    return fetch('https://api.github.com/user/starred/'+repo,{method:'PUT',
+      headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
+               'X-GitHub-Api-Version':'2022-11-28'}});
+  }
+  function bind(){
+    var links=document.querySelectorAll('.card .repo a[href*="github.com"], .project .project-name a[href*="github.com"], .card .card-name a[href*="github.com"], .card .lang a[href*="github.com"]');
+    if(!links.length)return;
+    var st=stars();
+    Array.prototype.forEach.call(links,function(a){
+      if(a.dataset.favBound)return;
+      var repo=repoOf(a); if(!repo)return;
+      a.dataset.favBound='1';
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='fav-btn';btn.setAttribute('aria-label','收藏 '+repo);
+      paint(btn,!!st[repo],false);
+      btn.addEventListener('click',function(ev){
+        ev.preventDefault();ev.stopPropagation();
+        ensureTok().then(function(tok){
+          if(!tok){window.open(a.href,'_blank','noopener');toast('已打开 GitHub —— 点右上角 Star 即可。',4200);return;}
+          paint(btn,false,true);
+          star(repo,tok).then(function(r){
+            if(r.status===204||r.status===200){
+              var o=stars();o[repo]=1;saveStars(o);paint(btn,true,false);toast('已收藏：'+repo);
+            }else if(r.status===401){
+              paint(btn,!!stars()[repo],false);
+              window.open(a.href,'_blank','noopener');
+              toast('收藏凭证已失效 —— 已为你打开 GitHub 页面，点右上角 Star 即可',5000);
+            }else if(r.status===403){
+              paint(btn,!!stars()[repo],false);
+              window.open(a.href,'_blank','noopener');
+              r.text().then(function(t){
+                if(/rate limit/i.test(t))toast('GitHub API 限流中 —— 已为你打开 GitHub，可手动 Star',5200);
+                else if(/not accessible|permission/i.test(t))toast('权限不足（需 Starring: Read and write）—— 已为你打开 GitHub，可手动 Star',5200);
+                else toast('收藏失败（HTTP '+r.status+'）',4600);
+              }).catch(function(){toast('收藏失败（HTTP '+r.status+'）',4000);});
+            }else{
+              paint(btn,!!stars()[repo],false);
+              toast('收藏失败（HTTP '+r.status+'），可点项目名去 GitHub 手动 Star',3800);
+            }
+          }).catch(function(){paint(btn,!!stars()[repo],false);toast('网络错误，收藏失败',3000);});
+        });
+      });
+      a.insertAdjacentElement('afterend',btn);
+    });
+  }
+  function openBox(){
+    var mask=document.createElement('div');mask.className='fav-mask show';
+    mask.innerHTML='<div class="fav-box"><h3>收藏设置</h3>'
+      +'<p>粘一个 GitHub <b>fine-grained token</b>（只需 <b>Starring: Read and write</b>），只存本机浏览器。</p>'
+      +'<p>创建：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></p>'
+      +'<input type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">'
+      +'<div class="row"><button class="primary" data-act="save">保存到本机</button><button data-act="seal">生成加密串</button><button data-act="clear">清除</button><button data-act="close">关闭</button></div>'
+      +'<div class="sealout" style="display:none;margin-top:10px"><p style="margin:0 0 6px">复制这串发给贾维斯，他嵌进页面后全设备生效：</p>'
+      +'<textarea readonly style="width:100%;height:74px;box-sizing:border-box;background:rgba(8,10,20,.85);color:#7af7ff;border:1px solid rgba(150,170,255,.28);border-radius:10px;padding:8px;font-size:11px;font-family:ui-monospace,Menlo,monospace"></textarea></div>'
+      +'</div>';
+    document.body.appendChild(mask);
+    var inp=mask.querySelector('input'); if(ls(TK))inp.value=ls(TK);
+    var out=mask.querySelector('.sealout'), ta=mask.querySelector('textarea');
+    mask.addEventListener('click',function(e){if(e.target===mask)mask.remove();});
+    Array.prototype.forEach.call(mask.querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){
+        var act=b.getAttribute('data-act');
+        if(act==='save'){
+          var v=(inp.value||'').trim(); if(!v){toast('请先粘贴 token');return;}
+          lsSet(TK,v);mask.remove();toast('已保存到本机浏览器');
+        }else if(act==='seal'){
+          var t=(inp.value||'').trim(); if(!t){toast('请先粘贴 token');return;}
+          if(!crypto.subtle){toast('请用 https 打开本页再生成',4000);return;}
+          seal(t).then(function(b){out.style.display='block';ta.value=b;ta.focus();ta.select();toast('已生成加密串，复制后发给贾维斯');})
+                     .catch(function(){toast('生成失败，请确认用 https 打开',4000);});
+        }else if(act==='clear'){lsDel(TK);mask.remove();toast('已清除 token');}
+        else{mask.remove();}
+      });
+    });
+  }
+  function gear(){
+    if(document.querySelector('.fav-gear'))return;
+    var g=document.createElement('button');
+    g.type='button';g.className='fav-gear';g.title='收藏设置';g.textContent='⚙';
+    g.addEventListener('click',openBox);document.body.appendChild(g);
+  }
+  function init(){bind();gear();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script><!--hermes-fav-end-->
+
+</body></html>
